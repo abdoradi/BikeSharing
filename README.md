@@ -15,7 +15,6 @@ UCI [Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+
 | Riders | Who rides - commuters (registered) or leisure riders (casual)? |
 | Season & weather | How do season, temperature, humidity, wind and rain change demand? |
 | Unusual days | Which days broke the pattern (storms, extreme weather)? |
-| Forecast | Can a simple model predict hourly demand? |
 | Data | Browse and download the filtered data |
 
 - **Filters** (sidebar): year, date range, season, weather, day type, hour of day.
@@ -35,4 +34,4 @@ streamlit run app.py
 ## Project layout
 
 `app.py` (UI) · `src/data.py` (loading & prep) · `src/charts.py` (Plotly charts) ·
-`src/insights.py` (conclusions) · `src/model.py` (forecast) · `data/hour.csv` (dataset)
+`src/insights.py` (conclusions) · `data/hour.csv` (dataset)

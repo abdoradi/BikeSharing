@@ -13,7 +13,7 @@ def _share(delta: float, noun: str) -> str:
 
 
 def build_conclusions(df: pd.DataFrame, anomalies: pd.DataFrame | None = None,
-                      threshold: float = 0.5, model=None) -> list[str]:
+                      threshold: float = 0.5) -> list[str]:
     """Return conclusions that stay true for whatever filters are applied."""
     out: list[str] = []
 
@@ -71,12 +71,5 @@ def build_conclusions(df: pd.DataFrame, anomalies: pd.DataFrame | None = None,
         out.append(f"**Storms show up in the data.** {len(anomalies)} day(s) fell below {threshold:.0%} of normal "
                    f"demand; the lowest was {worst_day['dteday']:%d %b %Y} with only {int(worst_day['cnt'])} "
                    f"rentals ({worst_day['ratio']:.0%} of normal).")
-
-    # forecast
-    if model is not None:
-        bench = model.metrics.loc["Hour x working-day average", "MAE"]
-        mae = model.metrics.loc["Gradient boosting", "MAE"]
-        out.append(f"**Demand is predictable.** A gradient-boosting model is off by about {mae:.0f} rentals per hour "
-                   f"on unseen months, {1 - mae / bench:.0%} better than a simple hour-of-day average ({bench:.0f}).")
 
     return out

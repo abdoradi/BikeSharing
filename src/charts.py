@@ -171,7 +171,7 @@ def correlation_heatmap(df: pd.DataFrame) -> go.Figure:
     return _style(fig, 650)
 
 
-# ---------- anomalies & model ----------
+# ---------- anomalies ----------
 def anomaly_chart(daily: pd.DataFrame, anomalies: pd.DataFrame, threshold: float) -> go.Figure:
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=daily["dteday"], y=daily["cnt"], mode="lines", name="Daily rentals", opacity=0.6))
@@ -181,21 +181,4 @@ def anomaly_chart(daily: pd.DataFrame, anomalies: pd.DataFrame, threshold: float
                              name=f"Anomaly (< {threshold:.0%} of baseline)",
                              marker=dict(size=10, color="red", symbol="x")))
     fig.update_layout(title="Unusually low-demand days", yaxis_title="Rentals per day", hovermode="x unified")
-    return _style(fig)
-
-
-def forecast_chart(view: pd.DataFrame) -> go.Figure:
-    fig = go.Figure()
-    fig.add_trace(go.Scatter(x=view["datetime"], y=view["cnt"], name="Actual", mode="lines"))
-    fig.add_trace(go.Scatter(x=view["datetime"], y=view["predicted"], name="Predicted", mode="lines",
-                             line=dict(dash="dot")))
-    fig.update_layout(title="Actual vs predicted - first two weeks of the test period",
-                      yaxis_title="Rentals per hour", hovermode="x unified")
-    return _style(fig)
-
-
-def importance_chart(importance: pd.DataFrame) -> go.Figure:
-    fig = px.bar(importance.sort_values("importance"), x="importance", y="feature", orientation="h",
-                 title="Permutation importance (increase in MAE when shuffled)",
-                 labels={"importance": "Increase in MAE (rentals/hour)", "feature": ""})
     return _style(fig)

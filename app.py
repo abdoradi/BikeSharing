@@ -9,7 +9,6 @@ from src import charts
 from src.data import (DATA_PATH, DAY_TYPES, SEASON_ORDER, WEATHER_ORDER, add_anomaly_baseline,
                       build_daily, compute_kpis, load_hourly, prepare)
 from src.insights import build_conclusions
-from src.model import train_and_evaluate
 
 st.set_page_config(page_title="Capital Bikeshare Dashboard", page_icon="🚲", layout="wide")
 
@@ -34,11 +33,6 @@ def get_dataframe() -> pd.DataFrame:
     if uploaded is None:
         st.stop()
     return load_prepared(uploaded.getvalue())
-
-
-@st.cache_data(show_spinner="Training model...")
-def run_model(_df: pd.DataFrame, data_key: int):
-    return train_and_evaluate(_df)
 
 
 # ---------- sidebar filters ----------
@@ -92,8 +86,8 @@ c5.metric("2012 vs 2011", f"{kpi['growth']:+.0%}" if kpi["growth"] is not None e
 daily = build_daily(view)
 
 # ---------- one tab per question ----------
-tab_overview, tab_patterns, tab_riders, tab_weather, tab_anomaly, tab_model, tab_data = st.tabs(
-    ["Growth", "Daily rhythm", "Riders", "Season & weather", "Unusual days", "Forecast", "Data"])
+tab_overview, tab_patterns, tab_riders, tab_weather, tab_anomaly, tab_data = st.tabs(
+    ["Growth", "Daily rhythm", "Riders", "Season & weather", "Unusual days", "Data"])
 
 with tab_overview:
     st.subheader("How much do people ride, and is it growing?")
@@ -148,17 +142,6 @@ with tab_anomaly:
         {"baseline": 0, "ratio": 2, "temp_c": 1, "wind": 1, "humidity": 1})
     st.dataframe(table, width="stretch", hide_index=True)
 
-with tab_model:
-    st.subheader("Can we predict demand?")
-    st.write("Gradient boosting trained on data before **2012-09-01**, tested on Sep-Dec 2012. "
-             "It always uses the full dataset - sidebar filters do not apply here.")
-    result = run_model(full_df, len(full_df))
-    st.caption(f"Train: {result.n_train:,} rows | Test: {result.n_test:,} rows")
-    st.dataframe(result.metrics.round(2), width="stretch")
-    window = result.test["dteday"] < result.test["dteday"].min() + pd.Timedelta(days=14)
-    show(charts.forecast_chart(result.test[window]))
-    show(charts.importance_chart(result.importance))
-
 with tab_data:
     st.write(f"{len(view):,} hourly rows in the current selection")
     st.dataframe(view.drop(columns=["temp_band"]).head(500), width="stretch", hide_index=True)
@@ -169,5 +152,5 @@ with tab_data:
 st.divider()
 st.header("Conclusions")
 st.caption("Written from the data currently selected in the sidebar.")
-for sentence in build_conclusions(view, anomalies, threshold, result):
+for sentence in build_conclusions(view, anomalies, threshold):
     st.markdown(f"- {sentence}")
