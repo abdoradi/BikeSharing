@@ -3,8 +3,8 @@
 An interactive Streamlit dashboard that explores two years (2011-2012) of hourly bike rentals from the
 UCI [Bike Sharing dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset).
 
-- **Code:** https://github.com/<your-username>/bike-sharing-dashboard
-- **Live app:** https://<your-app>.streamlit.app
+- **Code:** https://github.com/abdoradi/BikeSharing
+- **Live app:** https://bikesharing-abdelrahmn-rady.streamlit.app/
 
 ## What the app shows
 
