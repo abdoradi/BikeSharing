@@ -1,0 +1,17 @@
+# virtual environment
+.venv/
+venv/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# streamlit secrets (never commit)
+.streamlit/secrets.toml
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
